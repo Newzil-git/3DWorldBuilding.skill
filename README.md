@@ -2,33 +2,29 @@
 
 `3DWorldBuilding.skill` guides an AI agent to build, inspect, optimize, and render reusable photorealistic 3D worlds in Blender. It pairs progressive render validation (Workbench, EEVEE, and Cycles) with modular asset reuse and explicit human approval before heavy modeling or paid rendering.
 
+[![skills.sh installs](https://skills.sh/b/Newzil-git/3DWorldBuilding.skill)](https://skills.sh/Newzil-git/3DWorldBuilding.skill)
+
 ![Progressive rendering stages from Workbench blockout to EEVEE lookdev and Cycles path tracing](assets/renderer-stages.png)
 
 ## Quick start
 
-Copy and send the following prompt directly to your AI agent (Codex, Claude Code, Cursor, Gemini CLI, or similar) to explain what this skill does, download and install it, and run an initial environment check:
+### Fast install with skills CLI
+
+```bash
+npx skills add Newzil-git/3DWorldBuilding.skill --skill 3DWorldBuilding.skill --agent <your-agent> --yes
+```
+
+Replace `<your-agent>` with the agent you use, such as `codex`, `claude-code`, `cursor`, or `gemini-cli`. The CLI installs the public skill package and registers it with that agent when the adapter is available.
+
+### Start with this prompt
+
+Copy and send this prompt to your agent:
 
 ```text
-Install and set up 3DWorldBuilding.skill from https://github.com/Newzil-git/3DWorldBuilding.skill.
-
-What this skill does:
-- Guides you to build, inspect, optimize, and render reusable photorealistic 3D worlds in Blender using Blender Python, headless CLI (`blender -b`), or optional Blender MCP.
-- Enforces modular instanced assets, progressive render checks (Workbench layout -> EEVEE lookdev -> Cycles path tracing), automated scene-health reports, and explicit human approval before heavy modeling or paid cloud rendering.
-
-How to download and install:
-1. Locate your active skills directory (for example `~/.codex/skills`, `~/.claude/skills`, `~/.gemini/skills`, `~/.agents/skills`, or `.agents/skills` in this workspace).
-2. Install the skill into `<skills-dir>/3DWorldBuilding.skill`:
-   - Clone from GitHub:
-     git clone https://github.com/Newzil-git/3DWorldBuilding.skill.git <skills-dir>/3DWorldBuilding.skill
-   - Or extract a local or release `3DWorldBuilding.skill` archive:
-     unzip -q 3DWorldBuilding.skill -d <skills-dir>
-3. Keep `SKILL.md`, `references/`, `scripts/`, and `NOTICE.md` intact.
-
-How to verify and use:
-1. Read `<skills-dir>/3DWorldBuilding.skill/SKILL.md` first, and load specific guides in `references/` only when the current stage needs them.
-2. Check local `blender` CLI availability, GPU acceleration, free storage, and `scripts/inspect_blender_scene.py` without starting heavy modeling or paid rendering.
-3. Report the installed path, how to invoke this skill in future sessions (such as `$3DWorldBuilding.skill`), and the environment check summary, then ask me for my 3D world brief.
+Use 3DWorldBuilding.skill for this Blender project. First inspect the project, Blender installation, hardware, storage, and existing AGENTS.md. Read only the relevant prompt and workflow references. Propose a bounded plan with renderer and quality options, run a small test scene, and wait for approval before heavy modeling or paid rendering. Keep the .blend project editable and report measured scene health after each accepted stage.
 ```
+
+If the skills CLI is unavailable, clone or unzip this repository into the agent's skill directory and register its `SKILL.md` through that agent's normal skill mechanism. Keep `SKILL.md`, `references/`, `scripts/`, and `NOTICE.md` together.
 
 Once installed, invoke `$3DWorldBuilding.skill` on new Blender tasks or pick a stage-specific brief from [references/prompt-templates.md](references/prompt-templates.md). Blender 4.0+ is recommended (for AgX color management and headless `blender -b` runs; on macOS the binary often lives at `/Applications/Blender.app/Contents/MacOS/Blender`). If your agent supports MCP and you want live viewport control, see [references/blender-mcp.md](references/blender-mcp.md).
 

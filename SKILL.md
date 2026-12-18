@@ -1,5 +1,5 @@
 ---
-name: 3DWorldBuilding.skill
+name: 3d-worldbuilding
 description: Build, inspect, optimize, and render reusable photorealistic 3D worlds in Blender via Blender Python, background CLI, or Blender MCP. Use for 3D scene creation, historical reconstruction, camera previews, performance checks, and staged rendering. Do not use for 2D image editing, non-Blender engines (Three.js, Unreal, Unity, Maya), or mechanical CAD/3D-printing parts.
 ---
 
