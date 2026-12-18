@@ -1,0 +1,8 @@
+interface:
+  display_name: "3DWorldBuilding.skill"
+  short_description: "Build photorealistic Blender worlds with AI"
+  icon_large: "./assets/worldbuilding-showcase.png"
+  brand_color: "#2563EB"
+  default_prompt: "Use $3DWorldBuilding.skill to build or refine a photorealistic Blender scene with a validated, reusable workflow."
+policy:
+  allow_implicit_invocation: true
