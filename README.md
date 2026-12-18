@@ -11,10 +11,12 @@
 ### Fast install with skills CLI
 
 ```bash
-npx skills add Newzil-git/3DWorldBuilding.skill --skill 3DWorldBuilding.skill --agent <your-agent> --yes
+npx skills add Newzil-git/3DWorldBuilding.skill --skill 3d-worldbuilding --agent <your-agent> --yes
 ```
 
 Replace `<your-agent>` with the agent you use, such as `codex`, `claude-code`, `cursor`, or `gemini-cli`. The CLI installs the public skill package and registers it with that agent when the adapter is available.
+
+The public package name is `3DWorldBuilding.skill`. The skills CLI uses the normalized machine ID `3d-worldbuilding` from `SKILL.md`.
 
 ### Start with this prompt
 
@@ -26,7 +28,7 @@ Use 3DWorldBuilding.skill for this Blender project. First inspect the project, B
 
 If the skills CLI is unavailable, clone or unzip this repository into the agent's skill directory and register its `SKILL.md` through that agent's normal skill mechanism. Keep `SKILL.md`, `references/`, `scripts/`, and `NOTICE.md` together.
 
-Once installed, invoke `$3DWorldBuilding.skill` on new Blender tasks or pick a stage-specific brief from [references/prompt-templates.md](references/prompt-templates.md). Blender 4.0+ is recommended (for AgX color management and headless `blender -b` runs; on macOS the binary often lives at `/Applications/Blender.app/Contents/MacOS/Blender`). If your agent supports MCP and you want live viewport control, see [references/blender-mcp.md](references/blender-mcp.md).
+Once installed, invoke `$3d-worldbuilding` on new Blender tasks or pick a stage-specific brief from [references/prompt-templates.md](references/prompt-templates.md). Blender 4.0+ is recommended (for AgX color management and headless `blender -b` runs; on macOS the binary often lives at `/Applications/Blender.app/Contents/MacOS/Blender`). If your agent supports MCP and you want live viewport control, see [references/blender-mcp.md](references/blender-mcp.md).
 
 ## Workflow
 
